@@ -2,10 +2,10 @@
 when re-derived from nominal (never double-applied across re-plans, R8)."""
 import numpy as np
 
-from astra_core.geometry.pose import Pose
-from astra_core.perception.correction import corrected_pose_from_nominal
-from astra_core.recipe.models import PerceptionCorrection
-from astra_core.world.part_state import PartState
+from assembly_core.geometry.pose import Pose
+from assembly_core.perception.correction import corrected_pose_from_nominal
+from assembly_core.recipe.models import PerceptionCorrection
+from assembly_core.world.part_state import PartState
 
 
 def _correction(**overrides):

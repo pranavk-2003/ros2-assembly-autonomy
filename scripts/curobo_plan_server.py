@@ -25,11 +25,34 @@ import json
 import sys
 import time
 import traceback
+from contextlib import contextmanager
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 def _emit(payload: dict) -> None:
     sys.stdout.write(json.dumps(payload) + "\n")
     sys.stdout.flush()
+
+
+@contextmanager
+def robot_config(robot: str):
+    """Resolve checkout-relative UR5e assets while keeping cuRobo's built-in names intact."""
+    path = Path(robot)
+    if not path.is_file() or path.name != "ur5e_assembly.yml":
+        yield robot
+        return
+
+    import yaml
+
+    config = yaml.safe_load(path.read_text(encoding="utf-8"))
+    kinematics = config["kinematics"]
+    for key in ("asset_root_path", "urdf_path"):
+        kinematics[key] = str((path.parent / kinematics[key]).resolve())
+    with TemporaryDirectory() as scratch:
+        resolved = Path(scratch) / path.name
+        resolved.write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
+        yield str(resolved)
 
 
 def main() -> int:
@@ -73,14 +96,15 @@ def main() -> int:
         # and retreat goals, the shipped defaults solved as little as 1 attempt
         # in 8 for a pose the arm can plainly reach, which the recovery policy
         # then saw as ik_unreachable three times over and aborted the job.
-        cfg = MotionPlannerCfg.create(
-            robot=args.robot,
-            scene_model="collision_table.yml",
-            collision_cache={"obb": 32, "mesh": 8},
-            num_ik_seeds=args.ik_seeds,
-            num_trajopt_seeds=args.trajopt_seeds,
-        )
-        planner = MotionPlanner(cfg)
+        with robot_config(args.robot) as robot_path:
+            cfg = MotionPlannerCfg.create(
+                robot=robot_path,
+                scene_model="collision_table.yml",
+                collision_cache={"obb": 32, "mesh": 8},
+                num_ik_seeds=args.ik_seeds,
+                num_trajopt_seeds=args.trajopt_seeds,
+            )
+            planner = MotionPlanner(cfg)
     except Exception as exc:
         _emit({"ok": False, "reason": f"planner init failed: {exc}"})
         return 1

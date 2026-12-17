@@ -1,7 +1,7 @@
 [project]
-name = "astra-assembly-autonomy"
+name = "ros2-assembly-autonomy"
 version = "0.1.0"
-description = "Data-driven robotic assembly autonomy layer (ASTRA Robotics technical assessment)"
+description = "Recipe-driven robotic assembly with ROS 2, MoveIt 2, cuRobo and Gazebo"
 requires-python = ">=3.10"
 dependencies = [
     "numpy",
@@ -10,10 +10,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff"]
+dev = ["pytest", "ruff", "PyYAML"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 testpaths = ["tests"]
 
 [tool.ruff]

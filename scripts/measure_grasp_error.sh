@@ -8,8 +8,8 @@
 #
 # The difference between them at the moment of the grasp is the correction to
 # apply - a number, not a guess.
-LOG="${1:-/tmp/astra_grasp_error.log}"
-OUT="${2:-/tmp/astra_grasp_error.txt}"
+LOG="${1:-/tmp/assembly_grasp_error.log}"
+OUT="${2:-/tmp/assembly_grasp_error.txt}"
 
 kill_leftovers() {
   for pat in "[j]oint_state_restamp" "[r]obot_state_publisher" "[g]z sim" \
@@ -24,7 +24,7 @@ cd "$(dirname "$0")/.."
 
 timeout 300 ros2 launch launch/demo_gazebo_ur.launch.py use_rviz:=false \
   gz_args:="-s -r --physics-engine gz-physics-bullet-featherstone-plugin empty.sdf" \
-  recipe:=recipes/ASTRA_Pranav_Variant_A.json > "$LOG" 2>&1 &
+  recipe:=recipes/variant_a.json > "$LOG" 2>&1 &
 
 until ros2 topic list 2>/dev/null | grep -q '^/joint_states$'; do sleep 1; done
 sleep 8   # let the scene spawn and the parts settle

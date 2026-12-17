@@ -3,9 +3,9 @@
 # looks like a code failure: the first to finish runs kill_leftovers and
 # SIGKILLs the other's simulator mid-run, which shows up as every process
 # dying with -9 and no explanation.
-exec 9>/tmp/astra_sim.lock
+exec 9>/tmp/assembly_sim.lock
 if ! flock -n 9; then
-  echo "another simulation run holds /tmp/astra_sim.lock; refusing to start" >&2
+  echo "another simulation run holds /tmp/assembly_sim.lock; refusing to start" >&2
   exit 3
 fi
 # Headless end-to-end smoke run of the Gazebo demo, for verification during
@@ -14,8 +14,8 @@ fi
 # run. Bracketed patterns so pkill cannot match this script's own command line.
 # NOTE: no `set -u` here - ROS's own setup.bash references unset variables and
 # aborts under it.
-RECIPE="${1:-recipes/ASTRA_Pranav_Variant_A.json}"
-LOG="${2:-/tmp/astra_smoke.log}"
+RECIPE="${1:-recipes/variant_a.json}"
+LOG="${2:-/tmp/assembly_smoke.log}"
 
 kill_leftovers() {
   for pat in "[j]oint_state_restamp" "[r]obot_state_publisher" "[g]z sim" \
@@ -35,4 +35,4 @@ timeout 180 ros2 launch launch/demo_gazebo.launch.py use_rviz:=false \
 
 kill_leftovers
 echo "SMOKE_DONE" >> "$LOG"
-grep -E "job ASTRA|classified|contact\(s\) detected" "$LOG" | tail -6
+grep -E "job ASSEMBLY_|classified|contact\(s\) detected" "$LOG" | tail -6

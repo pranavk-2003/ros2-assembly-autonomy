@@ -3,17 +3,17 @@ orchestrator/skill/planner code path and produce different, recipe-derived
 target sets - the assessment's primary acceptance criterion (R7)."""
 import numpy as np
 
-from astra_core.orchestrator.job_runner import run_job
-from astra_core.recipe.loader import load_recipe
-from astra_core.skills.base import SkillContext
-from astra_core.trace.logger import TraceLogger
-from astra_sim.mock_executor import MockExecutor
-from astra_sim.mock_planner import MockPlanner
-from astra_sim.mock_scene import MockScene
+from assembly_core.orchestrator.job_runner import run_job
+from assembly_core.recipe.loader import load_recipe
+from assembly_core.skills.base import SkillContext
+from assembly_core.trace.logger import TraceLogger
+from assembly_sim.mock_executor import MockExecutor
+from assembly_sim.mock_planner import MockPlanner
+from assembly_sim.mock_scene import MockScene
 
 
 def _run(variant: str):
-    recipe = load_recipe(f"recipes/ASTRA_Pranav_Variant_{variant}.json")
+    recipe = load_recipe(f"recipes/variant_{variant.lower()}.json")
     planner = MockPlanner()
     ctx = SkillContext(
         planner=planner,

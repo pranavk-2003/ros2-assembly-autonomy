@@ -14,7 +14,7 @@ planning_scene_monitor_options:
   wait_for_initial_state_timeout: 10.0
 
 # Both pipelines are loaded; which one is used is a per-robot choice (see
-# astra_ros.robot_profile.RobotProfile.planning_pipeline). Pilz gives
+# assembly_ros.robot_profile.RobotProfile.planning_pipeline). Pilz gives
 # deterministic industrial motion; OMPL searches around obstacles.
 planning_pipelines:
   pipeline_names: ["ompl", "pilz_industrial_motion_planner"]

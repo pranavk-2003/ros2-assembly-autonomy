@@ -1,4 +1,4 @@
-[INFO] [launch]: All log files can be found below /home/pranav/.ros/log/2026-08-29-19-12-33-143755-vivobook-114647
+[INFO] [launch]: All log files can be found below ~/.ros/log/2026-08-29-19-12-33-143755-vivobook-114647
 [INFO] [launch]: Default logging verbosity is set to INFO
 [INFO] [static_transform_publisher-1]: process started with pid [114651]
 [INFO] [robot_state_publisher-2]: process started with pid [114652]
@@ -106,44 +106,44 @@
 [INFO] [spawner-4]: process has finished cleanly [pid 114654]
 [python3-7] [WARN] [1788010955.074417910] [moveit_3112514863.moveit.ros.current_state_monitor]: Unable to update multi-DOF joint 'virtual_joint':Failure to lookup transform between 'world'and 'panda_link0' with TF exception: "world" passed to lookupTransform argument target_frame does not exist. 
 [python3-7] [INFO] [1788010955.115643252] [moveit_3112514863.moveit.ros.planning_pipeline]: Successfully loaded planner 'OMPL'
-[python3-7] [INFO] [1788010955.116454568] [astra_run_job]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
-[python3-7] [INFO] [1788010955.117033554] [astra_run_job]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
-[python3-7] [INFO] [1788010955.117047700] [astra_run_job]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
-[python3-7] [INFO] [1788010955.117264882] [astra_run_job]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
-[python3-7] [INFO] [1788010955.117276504] [astra_run_job]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
-[python3-7] [INFO] [1788010955.117296862] [astra_run_job]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
-[python3-7] [INFO] [1788010955.117301030] [astra_run_job]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
-[python3-7] [INFO] [1788010955.117310999] [astra_run_job]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
-[python3-7] [INFO] [1788010955.118057422] [astra_run_job]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
-[python3-7] [INFO] [1788010955.119410303] [astra_run_job]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
-[python3-7] [INFO] [1788010955.119423588] [astra_run_job]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
-[python3-7] [INFO] [1788010955.120885305] [astra_run_job]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
-[python3-7] [INFO] [1788010955.120899121] [astra_run_job]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
-[python3-7] [INFO] [1788010955.121309177] [astra_run_job]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
+[python3-7] [INFO] [1788010955.116454568] [assembly_run_job]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[python3-7] [INFO] [1788010955.117033554] [assembly_run_job]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[python3-7] [INFO] [1788010955.117047700] [assembly_run_job]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[python3-7] [INFO] [1788010955.117264882] [assembly_run_job]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[python3-7] [INFO] [1788010955.117276504] [assembly_run_job]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[python3-7] [INFO] [1788010955.117296862] [assembly_run_job]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[python3-7] [INFO] [1788010955.117301030] [assembly_run_job]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[python3-7] [INFO] [1788010955.117310999] [assembly_run_job]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[python3-7] [INFO] [1788010955.118057422] [assembly_run_job]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[python3-7] [INFO] [1788010955.119410303] [assembly_run_job]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[python3-7] [INFO] [1788010955.119423588] [assembly_run_job]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[python3-7] [INFO] [1788010955.120885305] [assembly_run_job]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[python3-7] [INFO] [1788010955.120899121] [assembly_run_job]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
+[python3-7] [INFO] [1788010955.121309177] [assembly_run_job]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
 [python3-7] [INFO] [1788010955.141880911] [moveit_3112514863.moveit.plugins.simple_controller_manager]: Added FollowJointTrajectory controller for panda_arm_controller
 [python3-7] [INFO] [1788010955.141924974] [moveit_3112514863.moveit.plugins.simple_controller_manager]: panda_hand_controller will command a max effort of: 0
 [python3-7] [INFO] [1788010955.143902959] [moveit_3112514863.moveit.plugins.simple_controller_manager]: Added GripperCommand controller for panda_hand_controller
 [python3-7] [INFO] [1788010955.144039998] [moveit_3112514863.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
 [python3-7] [INFO] [1788010955.144061629] [moveit_3112514863.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
 [python3-7] [INFO] [1788010955.144456546] [moveit_3112514863.moveit.ros.trajectory_execution_manager]: Trajectory execution is managing controllers
-[python3-7] {"ts": 1788010955.1450744, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "LOAD_JOB"}
-[python3-7] {"ts": 1788010955.1452744, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "VALIDATE"}
-[python3-7] {"ts": 1788010955.2248778, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "BUILD_WORLD"}
-[python3-7] {"ts": 1788010955.2250319, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "PLAN_SKILL", "step_index": 0, "skill": "member_A:pick_approach"}
-[python3-7] [WARN] [1788010955.225582422] [astra_run_job]: Parameter 'plan_request_params.planner_id' not found in config use default value instead, check parameter type and namespace in YAML file
-[python3-7] [WARN] [1788010955.225613721] [astra_run_job]: Parameter 'plan_request_params.planning_time' not found in config use default value instead, check parameter type and namespace in YAML file
-[python3-7] [INFO] [1788010955.225800013] [astra_run_job]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
-[python3-7] [INFO] [1788010955.225870457] [astra_run_job]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-7] {"ts": 1788010955.1450744, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "LOAD_JOB"}
+[python3-7] {"ts": 1788010955.1452744, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "VALIDATE"}
+[python3-7] {"ts": 1788010955.2248778, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "BUILD_WORLD"}
+[python3-7] {"ts": 1788010955.2250319, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "PLAN_SKILL", "step_index": 0, "skill": "member_A:pick_approach"}
+[python3-7] [WARN] [1788010955.225582422] [assembly_run_job]: Parameter 'plan_request_params.planner_id' not found in config use default value instead, check parameter type and namespace in YAML file
+[python3-7] [WARN] [1788010955.225613721] [assembly_run_job]: Parameter 'plan_request_params.planning_time' not found in config use default value instead, check parameter type and namespace in YAML file
+[python3-7] [INFO] [1788010955.225800013] [assembly_run_job]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-7] [INFO] [1788010955.225870457] [assembly_run_job]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
 [python3-7] [WARN] [1788010955.225877099] [moveit_3112514863.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
-[python3-7] [INFO] [1788010955.225892128] [astra_run_job]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
-[python3-7] [INFO] [1788010955.225911124] [astra_run_job]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-7] [INFO] [1788010955.225892128] [assembly_run_job]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-7] [INFO] [1788010955.225911124] [assembly_run_job]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
 [python3-7] [INFO] [1788010955.226418665] [moveit_3112514863.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'panda_arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
-[python3-7] [INFO] [1788010955.226539002] [astra_run_job]: Calling Planner 'OMPL'
-[python3-7] [INFO] [1788010955.240151191] [astra_run_job]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
-[python3-7] [INFO] [1788010955.240616842] [astra_run_job]: Calling PlanningResponseAdapter 'ValidateSolution'
-[python3-7] [INFO] [1788010955.240823504] [astra_run_job]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[python3-7] [INFO] [1788010955.226539002] [assembly_run_job]: Calling Planner 'OMPL'
+[python3-7] [INFO] [1788010955.240151191] [assembly_run_job]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[python3-7] [INFO] [1788010955.240616842] [assembly_run_job]: Calling PlanningResponseAdapter 'ValidateSolution'
+[python3-7] [INFO] [1788010955.240823504] [assembly_run_job]: Calling PlanningResponseAdapter 'DisplayMotionPath'
 [python3-7] [WARN] [1788010955.240858600] [moveit_3112514863.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
-[python3-7] {"ts": 1788010955.2409027, "job_id": "ASTRA_PRANAV_A", "step": "plan", "skill": "Approach", "target_xyz": [0.42, -0.3, 0.245], "plan_success": true, "plan_time_ms": 15.651, "failure_reason": null}
+[python3-7] {"ts": 1788010955.2409027, "job_id": "ASSEMBLY_A", "step": "plan", "skill": "Approach", "target_xyz": [0.42, -0.3, 0.245], "plan_success": true, "plan_time_ms": 15.651, "failure_reason": null}
 [python3-7] [INFO] [1788010955.241016098] [moveit_3112514863.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
 [python3-7] [INFO] [1788010955.241034162] [moveit_3112514863.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
 [python3-7] [INFO] [1788010955.241053469] [moveit_3112514863.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
@@ -160,25 +160,25 @@
 [ros2_control_node-3] [INFO] [1788010956.706689974] [panda_arm_controller]: Goal reached, success!
 [python3-7] [INFO] [1788010956.748196749] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'panda_arm_controller' successfully finished
 [python3-7] [INFO] [1788010956.776916827] [moveit_3112514863.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
-[python3-7] {"ts": 1788010956.7771046, "job_id": "ASTRA_PRANAV_A", "step": "execute", "skill": "Approach", "target_xyz": [0.42, -0.3, 0.245], "exec_result": "success"}
-[python3-7] {"ts": 1788010956.777357, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "EXECUTE_SKILL", "step_index": 0, "skill": "member_A:pick_approach", "success": true}
-[python3-7] {"ts": 1788010956.7774885, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "VERIFY", "step_index": 0, "skill": "member_A:pick_approach", "result": "ok"}
-[python3-7] {"ts": 1788010956.7776067, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "NEXT_STEP", "step_index": 0}
-[python3-7] {"ts": 1788010956.7777197, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "PLAN_SKILL", "step_index": 1, "skill": "member_A:pick"}
-[python3-7] [WARN] [1788010956.778243588] [astra_run_job]: Parameter 'plan_request_params.planner_id' not found in config use default value instead, check parameter type and namespace in YAML file
-[python3-7] [WARN] [1788010956.778273675] [astra_run_job]: Parameter 'plan_request_params.planning_time' not found in config use default value instead, check parameter type and namespace in YAML file
-[python3-7] [INFO] [1788010956.778425292] [astra_run_job]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
-[python3-7] [INFO] [1788010956.778476018] [astra_run_job]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-7] {"ts": 1788010956.7771046, "job_id": "ASSEMBLY_A", "step": "execute", "skill": "Approach", "target_xyz": [0.42, -0.3, 0.245], "exec_result": "success"}
+[python3-7] {"ts": 1788010956.777357, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "EXECUTE_SKILL", "step_index": 0, "skill": "member_A:pick_approach", "success": true}
+[python3-7] {"ts": 1788010956.7774885, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "VERIFY", "step_index": 0, "skill": "member_A:pick_approach", "result": "ok"}
+[python3-7] {"ts": 1788010956.7776067, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "NEXT_STEP", "step_index": 0}
+[python3-7] {"ts": 1788010956.7777197, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "PLAN_SKILL", "step_index": 1, "skill": "member_A:pick"}
+[python3-7] [WARN] [1788010956.778243588] [assembly_run_job]: Parameter 'plan_request_params.planner_id' not found in config use default value instead, check parameter type and namespace in YAML file
+[python3-7] [WARN] [1788010956.778273675] [assembly_run_job]: Parameter 'plan_request_params.planning_time' not found in config use default value instead, check parameter type and namespace in YAML file
+[python3-7] [INFO] [1788010956.778425292] [assembly_run_job]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-7] [INFO] [1788010956.778476018] [assembly_run_job]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
 [python3-7] [WARN] [1788010956.778482861] [moveit_3112514863.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
-[python3-7] [INFO] [1788010956.778498090] [astra_run_job]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
-[python3-7] [INFO] [1788010956.778515072] [astra_run_job]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-7] [INFO] [1788010956.778498090] [assembly_run_job]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-7] [INFO] [1788010956.778515072] [assembly_run_job]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
 [python3-7] [INFO] [1788010956.778842793] [moveit_3112514863.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'panda_arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
-[python3-7] [INFO] [1788010956.778930038] [astra_run_job]: Calling Planner 'OMPL'
-[python3-7] [INFO] [1788010956.792279189] [astra_run_job]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
-[python3-7] [INFO] [1788010956.792750881] [astra_run_job]: Calling PlanningResponseAdapter 'ValidateSolution'
-[python3-7] [INFO] [1788010956.793127274] [astra_run_job]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[python3-7] [INFO] [1788010956.778930038] [assembly_run_job]: Calling Planner 'OMPL'
+[python3-7] [INFO] [1788010956.792279189] [assembly_run_job]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[python3-7] [INFO] [1788010956.792750881] [assembly_run_job]: Calling PlanningResponseAdapter 'ValidateSolution'
+[python3-7] [INFO] [1788010956.793127274] [assembly_run_job]: Calling PlanningResponseAdapter 'DisplayMotionPath'
 [python3-7] [WARN] [1788010956.793217695] [moveit_3112514863.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
-[python3-7] {"ts": 1788010956.7932887, "job_id": "ASTRA_PRANAV_A", "step": "plan", "skill": "Pick", "target_xyz": [0.42, -0.3, 0.125], "plan_success": true, "plan_time_ms": 15.239, "failure_reason": null}
+[python3-7] {"ts": 1788010956.7932887, "job_id": "ASSEMBLY_A", "step": "plan", "skill": "Pick", "target_xyz": [0.42, -0.3, 0.125], "plan_success": true, "plan_time_ms": 15.239, "failure_reason": null}
 [python3-7] [INFO] [1788010956.793509177] [moveit_3112514863.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
 [python3-7] [INFO] [1788010956.793542851] [moveit_3112514863.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
 [python3-7] [INFO] [1788010956.793583347] [moveit_3112514863.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
@@ -195,63 +195,63 @@
 [ros2_control_node-3] [INFO] [1788010957.606688752] [panda_arm_controller]: Goal reached, success!
 [python3-7] [INFO] [1788010957.647930034] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'panda_arm_controller' successfully finished
 [python3-7] [INFO] [1788010957.676898152] [moveit_3112514863.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
-[python3-7] {"ts": 1788010957.6770492, "job_id": "ASTRA_PRANAV_A", "step": "execute", "skill": "Pick", "target_xyz": [0.42, -0.3, 0.125], "exec_result": "success"}
-[python3-7] {"ts": 1788010957.6858356, "job_id": "ASTRA_PRANAV_A", "step": "verify", "skill": "Pick", "part_id": "member_A", "pick_verified": true}
-[python3-7] {"ts": 1788010957.6860034, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "EXECUTE_SKILL", "step_index": 1, "skill": "member_A:pick", "success": true}
-[python3-7] {"ts": 1788010957.6860785, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "VERIFY", "step_index": 1, "skill": "member_A:pick", "result": "ok"}
-[python3-7] {"ts": 1788010957.6861403, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "NEXT_STEP", "step_index": 1}
-[python3-7] {"ts": 1788010957.6861966, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "PLAN_SKILL", "step_index": 2, "skill": "member_A:pick_retreat"}
-[python3-7] [WARN] [1788010957.686523643] [astra_run_job]: Parameter 'plan_request_params.planner_id' not found in config use default value instead, check parameter type and namespace in YAML file
-[python3-7] [WARN] [1788010957.686563789] [astra_run_job]: Parameter 'plan_request_params.planning_time' not found in config use default value instead, check parameter type and namespace in YAML file
-[python3-7] [INFO] [1788010957.686695559] [astra_run_job]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
-[python3-7] [INFO] [1788010957.686747437] [astra_run_job]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-7] {"ts": 1788010957.6770492, "job_id": "ASSEMBLY_A", "step": "execute", "skill": "Pick", "target_xyz": [0.42, -0.3, 0.125], "exec_result": "success"}
+[python3-7] {"ts": 1788010957.6858356, "job_id": "ASSEMBLY_A", "step": "verify", "skill": "Pick", "part_id": "member_A", "pick_verified": true}
+[python3-7] {"ts": 1788010957.6860034, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "EXECUTE_SKILL", "step_index": 1, "skill": "member_A:pick", "success": true}
+[python3-7] {"ts": 1788010957.6860785, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "VERIFY", "step_index": 1, "skill": "member_A:pick", "result": "ok"}
+[python3-7] {"ts": 1788010957.6861403, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "NEXT_STEP", "step_index": 1}
+[python3-7] {"ts": 1788010957.6861966, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "PLAN_SKILL", "step_index": 2, "skill": "member_A:pick_retreat"}
+[python3-7] [WARN] [1788010957.686523643] [assembly_run_job]: Parameter 'plan_request_params.planner_id' not found in config use default value instead, check parameter type and namespace in YAML file
+[python3-7] [WARN] [1788010957.686563789] [assembly_run_job]: Parameter 'plan_request_params.planning_time' not found in config use default value instead, check parameter type and namespace in YAML file
+[python3-7] [INFO] [1788010957.686695559] [assembly_run_job]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-7] [INFO] [1788010957.686747437] [assembly_run_job]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
 [python3-7] [WARN] [1788010957.686755622] [moveit_3112514863.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
-[python3-7] [INFO] [1788010957.686783766] [astra_run_job]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
-[python3-7] [INFO] [1788010957.686810326] [astra_run_job]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
-[python3-7] [ERROR] [1788010957.686921807] [astra_run_job]: PlanningRequestAdapter 'CheckStartStateCollision' failed, because '1 contact(s) detected : keepout - member_A, '. Aborting planning pipeline.
-[python3-7] {"ts": 1788010957.6871257, "job_id": "ASTRA_PRANAV_A", "step": "plan", "skill": "Retreat", "target_xyz": [0.42, -0.3, 0.245], "plan_success": false, "plan_time_ms": 0.73, "failure_reason": "collision"}
-[python3-7] {"ts": 1788010957.6872454, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "EXECUTE_SKILL", "step_index": 2, "skill": "member_A:pick_retreat", "success": false}
-[python3-7] {"ts": 1788010957.6873617, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "RECOVERY", "step_index": 2, "skill": "member_A:pick_retreat", "failure_class": "planning_collision", "action": "replan", "attempt": 0}
-[python3-7] {"ts": 1788010957.6874306, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "REPLAN_RETRY", "step_index": 2, "action": "replan"}
-[python3-7] {"ts": 1788010957.6874886, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "PLAN_SKILL", "step_index": 2, "skill": "member_A:pick_retreat"}
-[python3-7] [WARN] [1788010957.687705460] [astra_run_job]: Parameter 'plan_request_params.planner_id' not found in config use default value instead, check parameter type and namespace in YAML file
-[python3-7] [WARN] [1788010957.687724827] [astra_run_job]: Parameter 'plan_request_params.planning_time' not found in config use default value instead, check parameter type and namespace in YAML file
-[python3-7] [INFO] [1788010957.687807113] [astra_run_job]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
-[python3-7] [INFO] [1788010957.687834455] [astra_run_job]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-7] [INFO] [1788010957.686783766] [assembly_run_job]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-7] [INFO] [1788010957.686810326] [assembly_run_job]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-7] [ERROR] [1788010957.686921807] [assembly_run_job]: PlanningRequestAdapter 'CheckStartStateCollision' failed, because '1 contact(s) detected : keepout - member_A, '. Aborting planning pipeline.
+[python3-7] {"ts": 1788010957.6871257, "job_id": "ASSEMBLY_A", "step": "plan", "skill": "Retreat", "target_xyz": [0.42, -0.3, 0.245], "plan_success": false, "plan_time_ms": 0.73, "failure_reason": "collision"}
+[python3-7] {"ts": 1788010957.6872454, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "EXECUTE_SKILL", "step_index": 2, "skill": "member_A:pick_retreat", "success": false}
+[python3-7] {"ts": 1788010957.6873617, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "RECOVERY", "step_index": 2, "skill": "member_A:pick_retreat", "failure_class": "planning_collision", "action": "replan", "attempt": 0}
+[python3-7] {"ts": 1788010957.6874306, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "REPLAN_RETRY", "step_index": 2, "action": "replan"}
+[python3-7] {"ts": 1788010957.6874886, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "PLAN_SKILL", "step_index": 2, "skill": "member_A:pick_retreat"}
+[python3-7] [WARN] [1788010957.687705460] [assembly_run_job]: Parameter 'plan_request_params.planner_id' not found in config use default value instead, check parameter type and namespace in YAML file
+[python3-7] [WARN] [1788010957.687724827] [assembly_run_job]: Parameter 'plan_request_params.planning_time' not found in config use default value instead, check parameter type and namespace in YAML file
+[python3-7] [INFO] [1788010957.687807113] [assembly_run_job]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-7] [INFO] [1788010957.687834455] [assembly_run_job]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
 [python3-7] [WARN] [1788010957.687839935] [moveit_3112514863.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
-[python3-7] [INFO] [1788010957.687852369] [astra_run_job]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
-[python3-7] [INFO] [1788010957.687875052] [astra_run_job]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
-[python3-7] [ERROR] [1788010957.687948991] [astra_run_job]: PlanningRequestAdapter 'CheckStartStateCollision' failed, because '1 contact(s) detected : keepout - member_A, '. Aborting planning pipeline.
-[python3-7] {"ts": 1788010957.688032, "job_id": "ASTRA_PRANAV_A", "step": "plan", "skill": "Retreat", "target_xyz": [0.42, -0.3, 0.245], "plan_success": false, "plan_time_ms": 0.418, "failure_reason": "collision"}
-[python3-7] {"ts": 1788010957.688127, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "EXECUTE_SKILL", "step_index": 2, "skill": "member_A:pick_retreat", "success": false}
-[python3-7] {"ts": 1788010957.6881995, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "RECOVERY", "step_index": 2, "skill": "member_A:pick_retreat", "failure_class": "planning_collision", "action": "replan", "attempt": 1}
-[python3-7] {"ts": 1788010957.6882577, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "REPLAN_RETRY", "step_index": 2, "action": "replan"}
-[python3-7] {"ts": 1788010957.688312, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "PLAN_SKILL", "step_index": 2, "skill": "member_A:pick_retreat"}
-[python3-7] [WARN] [1788010957.688536143] [astra_run_job]: Parameter 'plan_request_params.planner_id' not found in config use default value instead, check parameter type and namespace in YAML file
-[python3-7] [WARN] [1788010957.688554097] [astra_run_job]: Parameter 'plan_request_params.planning_time' not found in config use default value instead, check parameter type and namespace in YAML file
-[python3-7] [INFO] [1788010957.688629720] [astra_run_job]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
-[python3-7] [INFO] [1788010957.688655940] [astra_run_job]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-7] [INFO] [1788010957.687852369] [assembly_run_job]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-7] [INFO] [1788010957.687875052] [assembly_run_job]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-7] [ERROR] [1788010957.687948991] [assembly_run_job]: PlanningRequestAdapter 'CheckStartStateCollision' failed, because '1 contact(s) detected : keepout - member_A, '. Aborting planning pipeline.
+[python3-7] {"ts": 1788010957.688032, "job_id": "ASSEMBLY_A", "step": "plan", "skill": "Retreat", "target_xyz": [0.42, -0.3, 0.245], "plan_success": false, "plan_time_ms": 0.418, "failure_reason": "collision"}
+[python3-7] {"ts": 1788010957.688127, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "EXECUTE_SKILL", "step_index": 2, "skill": "member_A:pick_retreat", "success": false}
+[python3-7] {"ts": 1788010957.6881995, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "RECOVERY", "step_index": 2, "skill": "member_A:pick_retreat", "failure_class": "planning_collision", "action": "replan", "attempt": 1}
+[python3-7] {"ts": 1788010957.6882577, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "REPLAN_RETRY", "step_index": 2, "action": "replan"}
+[python3-7] {"ts": 1788010957.688312, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "PLAN_SKILL", "step_index": 2, "skill": "member_A:pick_retreat"}
+[python3-7] [WARN] [1788010957.688536143] [assembly_run_job]: Parameter 'plan_request_params.planner_id' not found in config use default value instead, check parameter type and namespace in YAML file
+[python3-7] [WARN] [1788010957.688554097] [assembly_run_job]: Parameter 'plan_request_params.planning_time' not found in config use default value instead, check parameter type and namespace in YAML file
+[python3-7] [INFO] [1788010957.688629720] [assembly_run_job]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-7] [INFO] [1788010957.688655940] [assembly_run_job]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
 [python3-7] [WARN] [1788010957.688661751] [moveit_3112514863.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
-[python3-7] [INFO] [1788010957.688673293] [astra_run_job]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
-[python3-7] [INFO] [1788010957.688695455] [astra_run_job]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
-[python3-7] [ERROR] [1788010957.688766289] [astra_run_job]: PlanningRequestAdapter 'CheckStartStateCollision' failed, because '1 contact(s) detected : keepout - member_A, '. Aborting planning pipeline.
-[python3-7] {"ts": 1788010957.6888523, "job_id": "ASTRA_PRANAV_A", "step": "plan", "skill": "Retreat", "target_xyz": [0.42, -0.3, 0.245], "plan_success": false, "plan_time_ms": 0.4, "failure_reason": "collision"}
-[python3-7] {"ts": 1788010957.6889474, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "EXECUTE_SKILL", "step_index": 2, "skill": "member_A:pick_retreat", "success": false}
-[python3-7] {"ts": 1788010957.6890152, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "RECOVERY", "step_index": 2, "skill": "member_A:pick_retreat", "failure_class": "planning_collision", "action": "safe_pose", "attempt": 2}
-[python3-7] {"ts": 1788010957.6890712, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "REPLAN_RETRY", "step_index": 2, "action": "safe_pose"}
-[python3-7] {"ts": 1788010957.6891396, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "PLAN_SKILL", "step_index": 2, "skill": "member_A:pick_retreat"}
-[python3-7] [WARN] [1788010957.689397784] [astra_run_job]: Parameter 'plan_request_params.planner_id' not found in config use default value instead, check parameter type and namespace in YAML file
-[python3-7] [WARN] [1788010957.689416059] [astra_run_job]: Parameter 'plan_request_params.planning_time' not found in config use default value instead, check parameter type and namespace in YAML file
-[python3-7] [INFO] [1788010957.689489658] [astra_run_job]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
-[python3-7] [INFO] [1788010957.689515296] [astra_run_job]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-7] [INFO] [1788010957.688673293] [assembly_run_job]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-7] [INFO] [1788010957.688695455] [assembly_run_job]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-7] [ERROR] [1788010957.688766289] [assembly_run_job]: PlanningRequestAdapter 'CheckStartStateCollision' failed, because '1 contact(s) detected : keepout - member_A, '. Aborting planning pipeline.
+[python3-7] {"ts": 1788010957.6888523, "job_id": "ASSEMBLY_A", "step": "plan", "skill": "Retreat", "target_xyz": [0.42, -0.3, 0.245], "plan_success": false, "plan_time_ms": 0.4, "failure_reason": "collision"}
+[python3-7] {"ts": 1788010957.6889474, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "EXECUTE_SKILL", "step_index": 2, "skill": "member_A:pick_retreat", "success": false}
+[python3-7] {"ts": 1788010957.6890152, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "RECOVERY", "step_index": 2, "skill": "member_A:pick_retreat", "failure_class": "planning_collision", "action": "safe_pose", "attempt": 2}
+[python3-7] {"ts": 1788010957.6890712, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "REPLAN_RETRY", "step_index": 2, "action": "safe_pose"}
+[python3-7] {"ts": 1788010957.6891396, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "PLAN_SKILL", "step_index": 2, "skill": "member_A:pick_retreat"}
+[python3-7] [WARN] [1788010957.689397784] [assembly_run_job]: Parameter 'plan_request_params.planner_id' not found in config use default value instead, check parameter type and namespace in YAML file
+[python3-7] [WARN] [1788010957.689416059] [assembly_run_job]: Parameter 'plan_request_params.planning_time' not found in config use default value instead, check parameter type and namespace in YAML file
+[python3-7] [INFO] [1788010957.689489658] [assembly_run_job]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-7] [INFO] [1788010957.689515296] [assembly_run_job]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
 [python3-7] [WARN] [1788010957.689520456] [moveit_3112514863.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
-[python3-7] [INFO] [1788010957.689531798] [astra_run_job]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
-[python3-7] [INFO] [1788010957.689554370] [astra_run_job]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
-[python3-7] [ERROR] [1788010957.689629463] [astra_run_job]: PlanningRequestAdapter 'CheckStartStateCollision' failed, because '1 contact(s) detected : keepout - member_A, '. Aborting planning pipeline.
-[python3-7] {"ts": 1788010957.6897163, "job_id": "ASTRA_PRANAV_A", "step": "plan", "skill": "Retreat", "target_xyz": [0.42, -0.3, 0.245], "plan_success": false, "plan_time_ms": 0.436, "failure_reason": "collision"}
-[python3-7] {"ts": 1788010957.689814, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "EXECUTE_SKILL", "step_index": 2, "skill": "member_A:pick_retreat", "success": false}
-[python3-7] {"ts": 1788010957.6898804, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "RECOVERY", "step_index": 2, "skill": "member_A:pick_retreat", "failure_class": "planning_collision", "action": "operator_pause", "attempt": 3}
-[python3-7] {"ts": 1788010957.68994, "job_id": "ASTRA_PRANAV_A", "event": "fsm_state", "state": "RECOVERY", "step_index": 2, "final_status": "operator_paused"}
-[python3-7] job ASTRA_PRANAV_A: operator_paused (2/13 steps)
+[python3-7] [INFO] [1788010957.689531798] [assembly_run_job]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-7] [INFO] [1788010957.689554370] [assembly_run_job]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-7] [ERROR] [1788010957.689629463] [assembly_run_job]: PlanningRequestAdapter 'CheckStartStateCollision' failed, because '1 contact(s) detected : keepout - member_A, '. Aborting planning pipeline.
+[python3-7] {"ts": 1788010957.6897163, "job_id": "ASSEMBLY_A", "step": "plan", "skill": "Retreat", "target_xyz": [0.42, -0.3, 0.245], "plan_success": false, "plan_time_ms": 0.436, "failure_reason": "collision"}
+[python3-7] {"ts": 1788010957.689814, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "EXECUTE_SKILL", "step_index": 2, "skill": "member_A:pick_retreat", "success": false}
+[python3-7] {"ts": 1788010957.6898804, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "RECOVERY", "step_index": 2, "skill": "member_A:pick_retreat", "failure_class": "planning_collision", "action": "operator_pause", "attempt": 3}
+[python3-7] {"ts": 1788010957.68994, "job_id": "ASSEMBLY_A", "event": "fsm_state", "state": "RECOVERY", "step_index": 2, "final_status": "operator_paused"}
+[python3-7] job ASSEMBLY_A: operator_paused (2/13 steps)
 [python3-7] [INFO] [1788010957.691696175] [moveit_3112514863.moveit.ros.moveit_cpp]: Deleting MoveItCpp
-[ERROR] [python3-7]: process has died [pid 114760, exit code -11, cmd 'python3 -m astra_ros.nodes.run_job --recipe recipes/ASTRA_Pranav_Variant_A.json --correction'].
+[ERROR] [python3-7]: process has died [pid 114760, exit code -11, cmd 'python3 -m assembly_ros.nodes.run_job --recipe recipes/variant_a.json --correction'].

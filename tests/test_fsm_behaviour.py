@@ -3,18 +3,18 @@ failure reaches RECOVERY and the trace records the classified failure class
 and chosen action; enough repeated failures reaches the policy's terminal
 action (ABORT or OPERATOR_PAUSE), deterministically (the assessment spec's recovery
 policy must be "deterministic, not incidental")."""
-from astra_core.orchestrator.job_runner import run_job
-from astra_core.orchestrator.states import JobStatus
-from astra_core.ports.execution_port import ExecutionStatus
-from astra_core.ports.planner_port import FailureReason
-from astra_core.recipe.loader import load_recipe
-from astra_core.recovery.policy import POLICY, FailureClass
-from astra_core.skills.base import SkillContext
-from astra_core.trace.logger import TraceLogger
-from astra_sim.fault_injector import FaultInjector
-from astra_sim.mock_executor import MockExecutor
-from astra_sim.mock_planner import MockPlanner
-from astra_sim.mock_scene import MockScene
+from assembly_core.orchestrator.job_runner import run_job
+from assembly_core.orchestrator.states import JobStatus
+from assembly_core.ports.execution_port import ExecutionStatus
+from assembly_core.ports.planner_port import FailureReason
+from assembly_core.recipe.loader import load_recipe
+from assembly_core.recovery.policy import POLICY, FailureClass
+from assembly_core.skills.base import SkillContext
+from assembly_core.trace.logger import TraceLogger
+from assembly_sim.fault_injector import FaultInjector
+from assembly_sim.mock_executor import MockExecutor
+from assembly_sim.mock_planner import MockPlanner
+from assembly_sim.mock_scene import MockScene
 
 
 def _ctx(recipe, fault_injector=None):
@@ -28,14 +28,14 @@ def _ctx(recipe, fault_injector=None):
 
 
 def test_clean_run_reaches_complete():
-    recipe = load_recipe("recipes/ASTRA_Pranav_Variant_A.json")
+    recipe = load_recipe("recipes/variant_a.json")
     result = run_job(recipe, _ctx(recipe))
     assert result.status is JobStatus.COMPLETE
     assert result.steps_completed == result.steps_total
 
 
 def test_single_transient_ik_failure_recovers_via_replan():
-    recipe = load_recipe("recipes/ASTRA_Pranav_Variant_A.json")
+    recipe = load_recipe("recipes/variant_a.json")
     injector = FaultInjector.with_plan_failures(FailureReason.IK_UNREACHABLE)
     ctx = _ctx(recipe, injector)
     result = run_job(recipe, ctx)
@@ -49,7 +49,7 @@ def test_single_transient_ik_failure_recovers_via_replan():
 
 
 def test_persistent_ik_failure_reaches_terminal_abort():
-    recipe = load_recipe("recipes/ASTRA_Pranav_Variant_A.json")
+    recipe = load_recipe("recipes/variant_a.json")
     n_policy_steps = len(POLICY[FailureClass.IK_UNREACHABLE])
     injector = FaultInjector.with_plan_failures(
         *([FailureReason.IK_UNREACHABLE] * (n_policy_steps + 2))
@@ -64,7 +64,7 @@ def test_persistent_ik_failure_reaches_terminal_abort():
 
 
 def test_execution_error_never_auto_retries_and_pauses_for_operator():
-    recipe = load_recipe("recipes/ASTRA_Pranav_Variant_A.json")
+    recipe = load_recipe("recipes/variant_a.json")
     injector = FaultInjector.with_exec_failures(ExecutionStatus.PROTECTIVE_STOP)
     ctx = _ctx(recipe, injector)
     result = run_job(recipe, ctx)
@@ -78,7 +78,7 @@ def test_execution_error_never_auto_retries_and_pauses_for_operator():
 
 
 def test_pick_verify_failure_retries_then_recovers():
-    recipe = load_recipe("recipes/ASTRA_Pranav_Variant_A.json")
+    recipe = load_recipe("recipes/variant_a.json")
     injector = FaultInjector(pick_verify_failures=1)
     ctx = _ctx(recipe, injector)
     result = run_job(recipe, ctx)
@@ -89,10 +89,10 @@ def test_pick_verify_failure_retries_then_recovers():
 
 
 def test_perception_rejection_pauses_before_any_step_executes():
-    from astra_core.recipe.loader import load_correction
+    from assembly_core.recipe.loader import load_correction
 
-    recipe = load_recipe("recipes/ASTRA_Pranav_Variant_B.json")
-    failure = load_correction("recipes/ASTRA_Pranav_Failure_Injection.json")
+    recipe = load_recipe("recipes/variant_b.json")
+    failure = load_correction("recipes/failure_injection.json")
     ctx = _ctx(recipe)
     result = run_job(recipe, ctx, correction=failure)
 

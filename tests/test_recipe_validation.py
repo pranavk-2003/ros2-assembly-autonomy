@@ -1,22 +1,22 @@
 """R11 test 1: recipe validation, including malformed-input rejection (R1)."""
 import pytest
 
-from astra_core.recipe.errors import RecipeValidationError
-from astra_core.recipe.loader import load_recipe
+from assembly_core.recipe.errors import RecipeValidationError
+from assembly_core.recipe.loader import load_recipe
 
 FIXTURES = "tests/fixtures"
 
 
 def test_variant_a_loads():
-    recipe = load_recipe("recipes/ASTRA_Pranav_Variant_A.json")
-    assert recipe.job_id == "ASTRA_PRANAV_A"
+    recipe = load_recipe("recipes/variant_a.json")
+    assert recipe.job_id == "ASSEMBLY_A"
     assert {p.id for p in recipe.parts} == {"member_A", "member_B"}
     assert [j.id for j in recipe.joints] == ["J1"]
 
 
 def test_variant_b_loads():
-    recipe = load_recipe("recipes/ASTRA_Pranav_Variant_B.json")
-    assert recipe.job_id == "ASTRA_PRANAV_B"
+    recipe = load_recipe("recipes/variant_b.json")
+    assert recipe.job_id == "ASSEMBLY_B"
 
 
 @pytest.mark.parametrize(
@@ -38,7 +38,7 @@ def test_duplicate_part_id_rejected():
     import copy
     import json
 
-    data = json.load(open("recipes/ASTRA_Pranav_Variant_A.json"))
+    data = json.load(open("recipes/variant_a.json"))
     dup = copy.deepcopy(data)
     dup["parts"][1]["id"] = dup["parts"][0]["id"]
     with pytest.raises(RecipeValidationError):

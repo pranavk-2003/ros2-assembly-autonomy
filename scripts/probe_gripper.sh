@@ -3,7 +3,7 @@
 # what the controller reports back. Establishes what a close actually returns
 # (reached_goal / stalled / position) instead of inferring it from a job that
 # fails for some other reason.
-exec 9>/tmp/astra_sim.lock
+exec 9>/tmp/assembly_sim.lock
 if ! flock -n 9; then echo "sim lock held" >&2; exit 3; fi
 
 OUT="${1:-/tmp/gripper_probe.txt}"
@@ -20,7 +20,7 @@ cd "$(dirname "$0")/.."
 
 timeout 200 ros2 launch launch/demo_gazebo_ur.launch.py use_rviz:=false \
   gz_args:="-s -r --physics-engine gz-physics-bullet-featherstone-plugin empty.sdf" \
-  recipe:=recipes/ASTRA_Pranav_Variant_A.json > /tmp/gripper_probe_launch.log 2>&1 &
+  recipe:=recipes/variant_a.json > /tmp/gripper_probe_launch.log 2>&1 &
 
 until ros2 topic list 2>/dev/null | grep -q '^/joint_states$'; do sleep 1; done
 sleep 12

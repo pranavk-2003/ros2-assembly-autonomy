@@ -25,7 +25,7 @@ geometry.
        no effect on Gazebo physics. Under mock_components (no physics) this
        is invisible; under real gravity the whole robot is an unanchored free
        body and topples over (confirmed live). Fix: a real fixed joint,
-       matching astra_ros.tf_adapter's WORLD_TO_BASE identity assumption. -->
+       matching assembly_ros.tf_adapter's WORLD_TO_BASE identity assumption. -->
   <link name="world"/>
   <joint name="world_to_panda_link0" type="fixed">
     <parent link="world"/>
@@ -87,7 +87,7 @@ geometry.
     <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
       <parameters>$(arg controllers_config_path)</parameters>
       <!-- Remap the raw (simulated-time-stamped) joint_states off its default
-           name so astra_ros.nodes.joint_state_restamp can own the name
+           name so assembly_ros.nodes.joint_state_restamp can own the name
            "/joint_states" instead - see docs/moveit2_integration_notes.md
            ("Gazebo (gz_sim) physics simulation") for why MoveItPy's
            CurrentStateMonitor cannot itself be redirected to a renamed

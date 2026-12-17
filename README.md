@@ -1,95 +1,71 @@
-# ASTRA Assembly Autonomy
+# Recipe-Driven Robotic Assembly
 
-Data-driven robotic assembly autonomy layer. Variant A and Variant B run through identical
-orchestrator, skill and planner code; every part, joint and obstacle pose, size, approach vector and
-distance comes from the recipe JSON, never from source.
+A simulated UR5e picks and places two parts, then approaches their joint. Two JSON recipes
+change the workpiece geometry and target poses while the same Python code plans, executes
+and verifies each step.
 
-Demo video: [`docs/media/final_submission.mp4`](docs/media/final_submission.mp4)
+[![UR5e moving a part in Gazebo beside the corresponding RViz planning scene](docs/media/assembly_preview.jpg)](docs/media/assembly_demo.mp4)
 
-## Design
+**[Watch the 77-second demo](docs/media/assembly_demo.mp4)** · Gazebo on the left, RViz on the right
 
-Ports and adapters. `astra_core` is pure Python with no ROS, MoveIt or cuRobo imports; everything
-robot-specific sits behind a port and lives in `astra_ros`.
+## Run both recipes without ROS
 
-| Layer | Location | Responsibility |
-| --- | --- | --- |
-| Recipe loader | `astra_core/recipe` | Schema validation, units, frame ids; rejects malformed input |
-| World model | `astra_core/world` | Collision objects, attach/detach, obstacle classification |
-| Pose layer | `astra_core/geometry`, `astra_core/perception` | Approach derivation, nominal vs. observed poses |
-| Skills | `astra_core/skills` | `Approach`, `Pick`, `Place`, `ApproachJoint`, `Retreat` |
-| Orchestrator | `astra_core/orchestrator` | Explicit FSM with replan/retry and recovery/abort branches |
-| Recovery | `astra_core/recovery` | Failure classification and a deterministic per-class policy |
-| Planner adapter | `astra_ros/moveit_planner_adapter.py`, `astra_ros/curobo_planner_adapter.py` | The only place MoveIt2 / cuRobo types appear |
-| Execution adapter | `astra_ros/ros_execution_adapter.py` | Trajectory handoff, feedback, gripper control |
-| Scene adapters | `astra_ros/moveit_scene_adapter.py`, `astra_ros/gazebo_scene_adapter.py` | Planning scene and Gazebo physics world |
-
-Waypoints are derived, not stored: pre-grasp, pre-place and joint-approach poses are computed as
-`pose - approach_vector * approach_distance`, plus `grasp_offset_xyz` for grasps.
-
-Robot-specific naming is centralised in `astra_ros/robot_profile.py`, so changing arms is a data
-change rather than a code change.
-
-## Running
-
-Headless tests, no simulator required:
+Use Python 3.10+ from the repository root. The headless runner uses mock planning, execution
+and scene adapters. Each recipe should complete 13 steps and write a JSON Lines trace in `logs/`.
 
 ```bash
-pytest -q
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[dev]'
+python -m pytest -q
+python -m assembly_core.cli --recipe recipes/variant_a.json
+python -m assembly_core.cli --recipe recipes/variant_b.json
 ```
 
-Simulation (ROS 2 Jazzy + Gazebo, UR5e with a Robotiq 2F-85):
+## Test a perception failure
+
+Run the same recipe with two observations. The first corrects the pose of `member_B` once
+and recomputes the targets. The second falls below the 0.90 confidence threshold and exceeds
+the translation and rotation limits. The runner reports `operator_paused` and exits with
+code 1 before executing a step.
+
+```bash
+python -m assembly_core.cli --recipe recipes/variant_b.json \
+  --correction recipes/perception_correction.json
+python -m assembly_core.cli --recipe recipes/variant_b.json \
+  --correction recipes/failure_injection.json
+```
+
+The [recovery tests](tests/test_fsm_behaviour.py) also exercise collision handling, failed
+pick verification and controller errors. The [variant tests](tests/test_variant_equivalence.py)
+check that changing only the recipe produces different motion targets.
+
+## Run the UR5e in Gazebo
+
+Use a ROS 2 Jazzy shell with Gazebo, MoveIt 2, MoveItPy, ros2_control, the ROS–Gazebo
+bridges and the UR and Robotiq packages installed. The launch file loads a UR5e with a
+Robotiq 2F-85 gripper. Run it from the repository root with the Python dependencies available.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 ros2 launch launch/demo_gazebo_ur.launch.py \
-  recipe:=recipes/ASTRA_Pranav_Variant_A.json \
-  planner:=moveit
+  recipe:=recipes/variant_a.json planner:=moveit
 ```
 
-Swap `recipe:=` for Variant B, or `planner:=curobo` for the GPU planner. cuRobo runs
-out-of-process: its virtualenv is Python 3.11 while ROS 2 Jazzy is 3.12, so `rclpy` cannot be
-imported alongside it. `astra_ros/curobo_bridge.py` speaks JSON lines to
-`scripts/curobo_plan_server.py` across that boundary.
+For GPU planning, set `CUROBO_PYTHON` to the Python executable in your cuRobo environment
+with PyYAML installed and use `planner:=curobo`. The [bridge](src/assembly_ros/curobo_bridge.py)
+sends JSON requests to a [separate process](scripts/curobo_plan_server.py), keeping the
+planner's Python 3.11 environment separate from ROS 2 Jazzy's Python 3.12 environment.
 
-The job runner can also be driven directly:
+## How the pieces fit together
 
-```bash
-python3 -m astra_ros.nodes.run_job \
-  --recipe recipes/ASTRA_Pranav_Variant_A.json \
-  --robot ur --planner moveit --spawn-in-gazebo
-```
+| Directory | Responsibility |
+| --- | --- |
+| [recipes/](recipes/) | Part poses, approach vectors, obstacles, constraints and example observations |
+| [src/assembly_core/](src/assembly_core/) | Validates recipes, computes waypoints and runs the state machine and recovery policy |
+| [src/assembly_ros/](src/assembly_ros/) | Connects the planner, planning scene, gripper and trajectory controllers to ROS 2 |
+| [src/assembly_sim/](src/assembly_sim/) | Provides mock adapters and repeatable fault injection |
+| [launch/](launch/) and [config/](config/) | Configure the Panda and UR5e simulation stacks |
 
-## Perception gate
-
-Corrections are gated on confidence and on the two magnitude bounds in `constraints`. Recipe `rpy`
-is radians; correction `delta_rpy_deg` is degrees, converted at the boundary.
-
-- `recipes/ASTRA_Pranav_Perception_Correction.json` is accepted: the part pose and its collision
-  object are updated and dependent targets recomputed.
-- `recipes/ASTRA_Pranav_Failure_Injection.json` is rejected into the deterministic
-  re-observation / operator path.
-
-## Tests
-
-```
-tests/test_recipe_validation.py      schema validation, including a rejected malformed recipe
-tests/test_pose_math.py              approach-offset derivation
-tests/test_correction_composition.py correction applied once, not compounded
-tests/test_perception_gate.py        accept and reject cases
-tests/test_variant_equivalence.py    both variants through the same code path
-tests/test_fsm_behaviour.py          orchestrator state transitions and recovery
-tests/test_no_hardcoded_geometry.py  scans src/ for literal part, joint and obstacle ids
-```
-
-## Layout
-
-```
-src/astra_core/    planner-independent core (no ROS imports)
-src/astra_ros/     MoveIt2, cuRobo, Gazebo and execution adapters
-src/astra_sim/     mock backends for headless runs
-launch/            ROS 2 launch files
-config/            URDF/SRDF, controllers, MoveIt and cuRobo configuration
-recipes/           job recipes and perception correction messages
-scripts/           smoke tests and the cuRobo planning service
-docs/              integration notes, run logs and the demo video
-```
+This project began as a robotics take-home assessment. The [MoveIt 2 integration notes](docs/moveit2_integration_notes.md)
+document an earlier simulated pick, a collision during retreat and the resulting recovery sequence.

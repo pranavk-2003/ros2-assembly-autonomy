@@ -2,25 +2,25 @@
 
 ## What works, verified live
 
-`ros2 launch launch/demo.launch.py recipe:=recipes/ASTRA_Pranav_Variant_A.json` brings up the full
+`ros2 launch launch/demo.launch.py recipe:=recipes/variant_a.json` brings up the full
 stack (`robot_state_publisher`, `ros2_control_node` with `mock_components` hardware, the
 `joint_state_broadcaster`/`panda_arm_controller`/`panda_hand_controller` spawners, RViz) and our
-`astra_ros.nodes.run_job` node, which constructs a real `MoveItPy` (OMPL pipeline) and runs the
-**exact same** `astra_core.orchestrator.job_runner.run_job` used by the headless CLI - only the
+`assembly_ros.nodes.run_job` node, which constructs a real `MoveItPy` (OMPL pipeline) and runs the
+**exact same** `assembly_core.orchestrator.job_runner.run_job` used by the headless CLI - only the
 three ports (`MoveItPlannerAdapter`, `MoveItSceneAdapter`, `ROSExecutionAdapter`) differ from the
 mock ones.
 
-Captured evidence: `docs/variant_a_live_launch.log`, `docs/variant_b_live_launch.log`,
-`logs/ASTRA_PRANAV_A.jsonl`. Both variants, same command shape, same code:
+The archived [variant A](variant_a_live_launch.log) and [variant B](variant_b_live_launch.log)
+runs used simulated hardware. The logs in this directory retain the original event order,
+timestamps and outcomes. Project identifiers and local paths have been normalized for
+publication. The original files remain in Git history.
 
-1. **`Approach` (the pick-approach standoff pose) plans, executes and verifies successfully on the
-   real robot** - real OMPL plan, real `ros2_control` trajectory execution
-   (`trajectory_execution_manager: Completed trajectory execution with status SUCCEEDED`), real
-   `VERIFY` state logged `result: ok`.
-2. **`Pick` (the final descent onto the grasp pose) also plans, executes and verifies successfully**
-   - real plan, real execution, and `pick_verified: true` - a genuine, physically-executed
-   (in `mock_components` simulation) pick, not a mocked one. This needed the allow-collision fix
-   below; without it `Pick` failed the same way `Approach` originally did.
+Both variants followed the same sequence with different targets.
+
+1. **Approach** reached the pick standoff. OMPL produced a plan, the simulated controller
+   reported `SUCCEEDED`, and the `VERIFY` state recorded `result: ok`.
+2. **Pick** reached the grasp pose and recorded `pick_verified: true` after the
+   allowed-collision fix described below.
 3. `Retreat` (moving the now-attached part back up to the standoff) then fails with the same
    collision code - see "Known limitation" below; a different, well-understood issue from the ones
    fixed along the way, and a direct consequence of an already-documented gap.
@@ -34,7 +34,7 @@ Captured evidence: `docs/variant_a_live_launch.log`, `docs/variant_b_live_launch
 
 This is the core M3 claim proven, now with a genuine successful pick inside it: **the orchestrator,
 skill layer and recovery policy are planner-independent in fact, not just in principle** - they ran,
-unchanged, against a real collision-aware planner instead of `astra_sim`'s mocks, executed and
+unchanged, against a real collision-aware planner instead of `assembly_sim`'s mocks, executed and
 verified a real grasp, and recovered deterministically from a real planning failure immediately
 after.
 
@@ -85,7 +85,7 @@ Root cause: the recipe's part `rpy` is the *part's* orientation, not a pre-compu
 frame orientation; sending it unchanged puts the approach standoff in collision with the recipe's
 own obstacles at the tested poses.
 
-**Fix, confined to `src/astra_ros/tf_adapter.py`** (not `astra_core` - the spec-literal pose-
+**Fix, confined to `src/assembly_ros/tf_adapter.py`** (not `assembly_core` - the spec-literal pose-
 derivation formula and its tests are untouched): `calibrate_gripper_orientation(pose)` overrides the
 goal orientation with a fixed down-facing quaternion before it reaches `MoveItPlannerAdapter`. This
 is the correct placement per the architecture - a robot/cell-specific calibration belongs at the
@@ -217,7 +217,7 @@ redirecting MoveIt's config couldn't have fully worked anyway.
 **Fix, at the source instead of the MoveIt side:** `config/panda_gazebo.urdf.xacro`'s
 `gz_ros2_control` plugin now carries `<ros>/<remapping>/joint_states:=/joint_states_raw</remapping>`
 (a real, documented feature of that plugin), so the raw sim-stamped data never reaches the default
-topic name at all. `src/astra_ros/nodes/joint_state_restamp.py` subscribes `/joint_states_raw` and
+topic name at all. `src/assembly_ros/nodes/joint_state_restamp.py` subscribes `/joint_states_raw` and
 republishes the identical data, wall-clock stamped, on `/joint_states` itself - the name every
 consumer (MoveIt, `robot_state_publisher`, RViz) already expects by default, so no MoveIt-side config
 redirect is needed anywhere. `config/moveit_cpp_gazebo.yaml` was deleted; `demo_gazebo.launch.py`
@@ -231,7 +231,7 @@ planning construct with zero effect on Gazebo physics. Under `mock_components` (
 invisible; under real gravity the whole robot was an unanchored free body and toppled over (confirmed
 live, and matches exactly what real gravity does to an unanchored rigid body - not a mysterious bug).
 **Fix:** `config/panda_gazebo.urdf.xacro` adds a `<link name="world"/>` and a real
-`<joint type="fixed">` from `world` to `panda_link0`, matching `astra_ros.tf_adapter`'s
+`<joint type="fixed">` from `world` to `panda_link0`, matching `assembly_ros.tf_adapter`'s
 `WORLD_TO_BASE` identity assumption.
 
 ### Fixed: startup race between `run_job` and the Gazebo-embedded controller stack (three rounds)
@@ -270,7 +270,7 @@ were in place together.
 `MoveItSceneAdapter` only ever updated MoveIt's own planning-scene model (used for collision-checking
 and drawn by RViz) - it never spawned anything into Gazebo's physics world, so `member_A`/`member_B`/
 the two obstacles were invisible in Gazebo itself even though the robot moved correctly around them
-(confirmed live: the arm moved through empty space in the Gazebo view). `src/astra_ros/gazebo_scene_adapter.py`
+(confirmed live: the arm moved through empty space in the Gazebo view). `src/assembly_ros/gazebo_scene_adapter.py`
 adds `GazeboSceneAdapter` (spawns/moves a real box model per part/obstacle via `ros2 run ros_gz_sim
 create`/`set_entity_pose`) and `CompositeSceneAdapter` (fans every `ScenePort` call out to multiple
 adapters). `run_job.py --spawn-in-gazebo` (passed only by `demo_gazebo.launch.py`) wraps
@@ -322,7 +322,7 @@ not attempted this session.
 
 - `launch/demo.launch.py`: `additional_env={"PYTHONPATH": ...}` was **replacing** the ROS-sourced
   `PYTHONPATH` for our own node's subprocess, deleting `rclpy` from it. Fixed to prepend instead.
-- `src/astra_ros/nodes/run_job.py`: `--correction` was declared `type=Path` with `default=None`;
+- `src/assembly_ros/nodes/run_job.py`: `--correction` was declared `type=Path` with `default=None`;
   since the launch file always passes `--correction` (empty string when none is supplied),
   `Path("")` normalizes to `Path(".")`, which is truthy - the `if args.correction` guard silently
   tried to load the current directory as a correction file. Fixed to parse as `str` first and only

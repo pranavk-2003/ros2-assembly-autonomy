@@ -3,13 +3,13 @@
 # looks like a code failure: the first to finish runs kill_leftovers and
 # SIGKILLs the other's simulator mid-run, which shows up as every process
 # dying with -9 and no explanation.
-exec 9>/tmp/astra_sim.lock
+exec 9>/tmp/assembly_sim.lock
 if ! flock -n 9; then
-  echo "another simulation run holds /tmp/astra_sim.lock; refusing to start" >&2
+  echo "another simulation run holds /tmp/assembly_sim.lock; refusing to start" >&2
   exit 3
 fi
-RECIPE="${1:-recipes/ASTRA_Pranav_Variant_A.json}"
-LOG="${2:-/tmp/astra_ur.log}"
+RECIPE="${1:-recipes/variant_a.json}"
+LOG="${2:-/tmp/assembly_ur.log}"
 PLANNER="${3:-moveit}"
 kill_leftovers() {
   for pat in "[j]oint_state_restamp" "[r]obot_state_publisher" "[g]z sim" \

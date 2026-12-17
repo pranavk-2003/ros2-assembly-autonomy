@@ -4,11 +4,11 @@ recovery as demo_gazebo.launch.py, on a different arm.
 Only the robot-facing layer differs: this repo's own UR URDF (config/
 ur_gazebo.urdf.xacro, which adds a gripper since UR arms ship without one)
 and SRDF, the UR controllers, and `--robot ur`, which selects the naming
-profile in astra_ros.robot_profile. Nothing in astra_core is aware of either
+profile in assembly_ros.robot_profile. Nothing in assembly_core is aware of either
 arm - that is the point of the exercise.
 
 Usage:
-  ros2 launch launch/demo_gazebo_ur.launch.py recipe:=recipes/ASTRA_Pranav_Variant_A.json
+  ros2 launch launch/demo_gazebo_ur.launch.py recipe:=recipes/variant_a.json
 """
 import os
 
@@ -32,7 +32,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def generate_launch_description():
     recipe_arg = DeclareLaunchArgument(
-        "recipe", default_value=os.path.join(REPO_ROOT, "recipes", "ASTRA_Pranav_Variant_A.json")
+        "recipe", default_value=os.path.join(REPO_ROOT, "recipes", "variant_a.json")
     )
     correction_arg = DeclareLaunchArgument("correction", default_value="")
     rviz_arg = DeclareLaunchArgument("use_rviz", default_value="true")
@@ -103,7 +103,7 @@ def generate_launch_description():
     )
 
     joint_state_restamp_node = ExecuteProcess(
-        cmd=["python3", "-m", "astra_ros.nodes.joint_state_restamp"],
+        cmd=["python3", "-m", "assembly_ros.nodes.joint_state_restamp"],
         cwd=REPO_ROOT,
         additional_env={
             "PYTHONPATH": os.path.join(REPO_ROOT, "src") + os.pathsep + os.environ.get("PYTHONPATH", "")
@@ -153,7 +153,7 @@ def generate_launch_description():
 
     run_job_node = ExecuteProcess(
         cmd=[
-            "python3", "-m", "astra_ros.nodes.run_job",
+            "python3", "-m", "assembly_ros.nodes.run_job",
             "--recipe", LaunchConfiguration("recipe"),
             "--correction", LaunchConfiguration("correction"),
             "--allowed-start-tolerance", "0.1",

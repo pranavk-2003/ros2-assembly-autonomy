@@ -5,7 +5,7 @@
   Written here rather than taken from ur_moveit_config because that package
   describes a bare arm - no gripper group, no open/close states - and the skill
   layer needs both to perform a grasp. Group and state NAMES match
-  astra_ros.robot_profile.UR, so changing arms stays a profile change.
+  assembly_ros.robot_profile.UR, so changing arms stays a profile change.
 
   The 2F-85 is linkage-driven: robotiq_85_left_knuckle_joint is the only
   actuated joint and the remaining five follow it via URDF mimic tags, so the

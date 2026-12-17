@@ -3,9 +3,9 @@ round-trip, and the degrees/radians unit boundary."""
 import numpy as np
 import pytest
 
-from astra_core.geometry.approach import derive_approach_pose, derive_grasp_pose
-from astra_core.geometry.pose import Pose
-from astra_core.geometry.transforms import (
+from assembly_core.geometry.approach import derive_approach_pose, derive_grasp_pose
+from assembly_core.geometry.pose import Pose
+from assembly_core.geometry.transforms import (
     rotation_delta_magnitude_deg,
     translation_delta_m,
 )
@@ -58,7 +58,7 @@ def test_translation_and_rotation_delta_measure_correctly():
 def test_degrees_vs_radians_boundary_not_confused():
     # A 3.5 DEGREE correction must not be mistaken for 3.5 RADIANS anywhere
     # in the pipeline - this is the assessment spec's flagged "easiest way to fail".
-    from astra_core.geometry.transforms import compose_correction
+    from assembly_core.geometry.transforms import compose_correction
 
     nominal = Pose.identity()
     corrected = compose_correction(nominal, [0, 0, 0], [0, 0, 3.5])

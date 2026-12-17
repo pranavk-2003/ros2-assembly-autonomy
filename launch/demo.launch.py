@@ -1,14 +1,14 @@
-"""Full MoveIt2 stack for the ASTRA demo: robot_state_publisher + ros2_control
+"""Full MoveIt2 stack for the assembly demo: robot_state_publisher + ros2_control
 (mock hardware) + controller spawners + our run_job node (real MoveIt2
-planner/scene/execution adapters, same astra_core orchestrator as the
+planner/scene/execution adapters, same assembly_core orchestrator as the
 headless CLI) + optional RViz. Adapted from
 moveit_resources_panda_moveit_config's own demo.launch.py, which is the
 proven-working reference for this exact package/version in this environment.
 
 Usage:
-  ros2 launch launch/demo.launch.py recipe:=recipes/ASTRA_Pranav_Variant_A.json
-  ros2 launch launch/demo.launch.py recipe:=recipes/ASTRA_Pranav_Variant_B.json \
-    correction:=recipes/ASTRA_Pranav_Perception_Correction.json
+  ros2 launch launch/demo.launch.py recipe:=recipes/variant_a.json
+  ros2 launch launch/demo.launch.py recipe:=recipes/variant_b.json \
+    correction:=recipes/perception_correction.json
 """
 import os
 
@@ -27,7 +27,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def generate_launch_description():
     recipe_arg = DeclareLaunchArgument(
-        "recipe", default_value=os.path.join(REPO_ROOT, "recipes", "ASTRA_Pranav_Variant_A.json")
+        "recipe", default_value=os.path.join(REPO_ROOT, "recipes", "variant_a.json")
     )
     correction_arg = DeclareLaunchArgument("correction", default_value="")
     rviz_arg = DeclareLaunchArgument("use_rviz", default_value="true")
@@ -50,7 +50,7 @@ def generate_launch_description():
         executable="static_transform_publisher",
         name="static_transform_publisher",
         output="log",
-        # identity world -> panda_link0, matching astra_ros.tf_adapter's
+        # identity world -> panda_link0, matching assembly_ros.tf_adapter's
         # documented (currently identity) global scene transform.
         arguments=["0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "world", "panda_link0"],
     )
@@ -113,7 +113,7 @@ def generate_launch_description():
 
     run_job_node = ExecuteProcess(
         cmd=[
-            "python3", "-m", "astra_ros.nodes.run_job",
+            "python3", "-m", "assembly_ros.nodes.run_job",
             "--recipe", LaunchConfiguration("recipe"),
             "--correction", LaunchConfiguration("correction"),
         ],
