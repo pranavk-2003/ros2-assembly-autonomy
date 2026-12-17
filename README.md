@@ -6,7 +6,7 @@ and verifies each step.
 
 [![UR5e moving a part in Gazebo beside the corresponding RViz planning scene](docs/media/assembly_preview.jpg)](docs/media/assembly_demo.mp4)
 
-**[Watch the 77-second demo](docs/media/assembly_demo.mp4)** · Gazebo on the left, RViz on the right
+**[Watch the 46-second demo](docs/media/assembly_demo.mp4)** · Gazebo on the left, RViz on the right
 
 ## Run both recipes without ROS
 
